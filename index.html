@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>맛집 릴스 기획서</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background:#111; color:#fafafa; font-family:'Apple SD Gothic Neo','맑은 고딕',sans-serif; padding:30px 20px; }
+  .container { max-width:680px; margin:0 auto; }
+  .header { text-align:center; margin-bottom:40px; }
+  .header .emoji { font-size:44px; display:block; margin-bottom:10px; }
+  .header h1 { font-size:32px; font-weight:900; color:#FFD600; line-height:1.2; }
+  .header h1 span { color:#FF2D2D; }
+  .header .sub { font-size:13px; color:#666; margin-top:8px; letter-spacing:2px; }
+  .section { background:#1e1e1e; border-radius:14px; padding:24px; margin-bottom:16px; border-left:5px solid #FFD600; }
+  .section.red { border-left-color:#FF2D2D; }
+  .section-title { font-size:17px; font-weight:800; color:#FFD600; margin-bottom:16px; }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; }
+  .tag { background:#2a2a2a; border:1px solid #444; border-radius:8px; padding:6px 12px; font-size:13px; }
+  .tag.hot { background:#FF2D2D; border-color:#FF2D2D; font-weight:700; }
+  .role-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .role-card { background:#151515; border-radius:10px; padding:14px; }
+  .role-name { font-size:12px; color:#888; margin-bottom:4px; }
+  .role-who { font-size:15px; font-weight:700; }
+  .badges { margin-top:8px; display:flex; flex-wrap:wrap; gap:4px; }
+  .badge { font-size:11px; padding:2px 8px; border-radius:20px; font-weight:600; }
+  .badge.r { background:#FF2D2D; color:#fff; }
+  .badge.y { background:#FFD600; color:#111; }
+  .gear-list { display:flex; flex-direction:column; gap:8px; }
+  .gear-item { display:flex; align-items:center; gap:12px; background:#151515; border-radius:10px; padding:12px 14px; }
+  .gear-icon { font-size:20px; }
+  .gear-label { font-size:14px; font-weight:600; }
+  .gear-sub { font-size:12px; color:#888; margin-top:2px; }
+  .money-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .money-card { background:#151515; border-radius:10px; padding:16px; text-align:center; }
+  .money-phase { font-size:11px; color:#888; margin-bottom:6px; }
+  .money-amount { font-size:22px; font-weight:900; color:#FFD600; }
+  .money-desc { font-size:12px; color:#888; margin-top:6px; line-height:1.5; }
+  .roadmap { display:flex; flex-direction:column; }
+  .step { display:flex; gap:14px; }
+  .step-left { display:flex; flex-direction:column; align-items:center; }
+  .dot { width:30px; height:30px; border-radius:50%; background:#FFD600; color:#111; font-weight:900; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .dot.done { background:#FF2D2D; color:#fff; }
+  .line { width:2px; height:28px; background:#333; margin:4px 0; }
+  .step-body { padding-bottom:20px; flex:1; }
+  .step-title { font-size:14px; font-weight:700; margin-bottom:4px; }
+  .step-desc { font-size:12px; color:#888; line-height:1.5; }
+  .status { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:20px; margin-top:6px; }
+  .s-done { background:#1a3a1a; color:#4caf50; }
+  .s-ing { background:#3a2a00; color:#FFD600; }
+  .s-todo { background:#222; color:#666; }
+  .checklist { display:flex; flex-direction:column; gap:8px; }
+  .check { display:flex; align-items:center; gap:10px; background:#151515; border-radius:10px; padding:11px 14px; font-size:14px; }
+  .check.done { color:#555; text-decoration:line-through; }
+  .box { width:20px; height:20px; border-radius:5px; border:2px solid #444; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:12px; }
+  .box.checked { background:#FF2D2D; border-color:#FF2D2D; }
+  .footer { text-align:center; margin-top:40px; font-size:12px; color:#444; line-height:2; }
+  .footer strong { color:#FFD600; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <span class="emoji">🔥</span>
+    <h1>맛집 릴스<br><span>프로젝트 기획서</span></h1>
+    <p class="sub">진주 → 전국구 · 2025</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🧠 채널 컨셉</div>
+    <div class="tags">
+      <div class="tag hot">맛친놈 느낌</div>
+      <div class="tag">재미 + 웃김</div>
+      <div class="tag">유행 밈 활용</div>
+      <div class="tag">예상을 비트는 나레이션</div>
+      <div class="tag">전국구 타겟</div>
+      <div class="tag">맛집 리뷰</div>
+      <div class="tag">사장님 인터뷰</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">👥 역할 분담</div>
+    <div class="role-grid">
+      <div class="role-card">
+        <div class="role-name">얼굴 · 대본 · 섭외</div>
+        <div class="role-who">본인</div>
+        <div class="badges">
+          <span class="badge r">대사</span><span class="badge r">대본</span>
+          <span class="badge r">섭외</span><span class="badge r">마케팅</span>
+        </div>
+      </div>
+      <div class="role-card">
+        <div class="role-name">촬영 · 편집</div>
+        <div class="role-who">최지호</div>
+        <div class="role-name" style="margin-top:2px">순간,스튜디오</div>
+        <div class="badges">
+          <span class="badge y">촬영</span><span class="badge y">Premiere Pro</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📱 장비</div>
+    <div class="gear-list">
+      <div class="gear-item"><div class="gear-icon">📲</div><div><div class="gear-label">갤럭시 S25 울트라</div><div class="gear-sub">메인 촬영 기기</div></div></div>
+      <div class="gear-item"><div class="gear-icon">🎥</div><div><div class="gear-label">짐벌</div><div class="gear-sub">구매 완료 ✅</div></div></div>
+      <div class="gear-item"><div class="gear-icon">✂️</div><div><div class="gear-label">Premiere Pro + 캡컷</div><div class="gear-sub">지호 Premiere Pro / 본인 캡컷 학습 중</div></div></div>
+    </div>
+  </div>
+
+  <div class="section red">
+    <div class="section-title" style="color:#FF2D2D">💰 수익 모델</div>
+    <div class="money-grid">
+      <div class="money-card">
+        <div class="money-phase">PHASE 1 · 초반</div>
+        <div class="money-amount">무료</div>
+        <div class="money-desc">마케팅 중인 업체 위주<br>포트폴리오 쌓기</div>
+      </div>
+      <div class="money-card">
+        <div class="money-phase">PHASE 2 · 이후</div>
+        <div class="money-amount">건당 50만원</div>
+        <div class="money-desc">팔로워·조회수 확보 후<br>유료 전환</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🗺️ 진행 로드맵</div>
+    <div class="roadmap">
+      <div class="step">
+        <div class="step-left"><div class="dot done">1</div><div class="line"></div></div>
+        <div class="step-body"><div class="step-title">큰 틀 · 방향성 확정</div><div class="step-desc">컨셉, 역할분담, 장비, 수익모델 결정</div><span class="status s-done">✅ 완료</span></div>
+      </div>
+      <div class="step">
+        <div class="step-left"><div class="dot">2</div><div class="line"></div></div>
+        <div class="step-body"><div class="step-title">채널 세팅</div><div class="step-desc">채널명 확정 · 인스타 아이디 · 프로필 세팅</div><span class="status s-ing">🔥 진행중</span></div>
+      </div>
+      <div class="step">
+        <div class="step-left"><div class="dot">3</div><div class="line"></div></div>
+        <div class="step-body"><div class="step-title">콘텐츠 포맷 설계</div><div class="step-desc">영상 길이, 구성 순서, 나레이션 스타일 확정</div><span class="status s-todo">⬜ 예정</span></div>
+      </div>
+      <div class="step">
+        <div class="step-left"><div class="dot">4</div><div class="line"></div></div>
+        <div class="step-body"><div class="step-title">첫 촬영 · 시범 제작</div><div class="step-desc">1호 업체 섭외 → 대본 → 촬영 → 편집</div><span class="status s-todo">⬜ 예정</span></div>
+      </div>
+      <div class="step">
+        <div class="step-left"><div class="dot">5</div></div>
+        <div class="step-body"><div class="step-title">업로드 & 반응 체크</div><div class="step-desc">첫 릴스 업로드 후 조회수·댓글·저장수 분석</div><span class="status s-todo">⬜ 예정</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">✅ 지금 당장 할 것</div>
+    <div class="checklist">
+      <div class="check done"><div class="box checked">✓</div> 짐벌 구매</div>
+      <div class="check done"><div class="box checked">✓</div> 역할 분담 확정</div>
+      <div class="check done"><div class="box checked">✓</div> 컨셉 방향 확정 (맛친놈 + 밈)</div>
+      <div class="check"><div class="box"></div> 채널명 / 인스타 아이디 확정</div>
+      <div class="check"><div class="box"></div> 영상 포맷 설계 (구성, 길이)</div>
+      <div class="check"><div class="box"></div> 1호 섭외 업체 선정</div>
+      <div class="check"><div class="box"></div> 첫 대본 작성</div>
+      <div class="check"><div class="box"></div> 지호랑 첫 촬영 날짜 잡기</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <strong>맛집 릴스 프로젝트</strong><br>
+    진주 → 전국구 🔥<br>
+    본인 + 최지호 (순간,스튜디오)
+  </div>
+
+</div>
+</body>
+</html>
